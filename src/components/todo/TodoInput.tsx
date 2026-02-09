@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useAppDispatch } from "../../lib/hooks";
-import { addTodo } from "../../lib/features/todo/todoSlice";
+import { addTodoAsync } from "../../lib/features/todo/todoSlice";
 
 export default function TodoInput() {
   const [text, setText] = useState("");
@@ -10,7 +10,7 @@ export default function TodoInput() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (text.trim()) {
-      dispatch(addTodo(text));
+      dispatch(addTodoAsync(text));
       setText("");
     }
   };

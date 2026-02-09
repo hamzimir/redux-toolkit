@@ -2,9 +2,9 @@
 import { useState } from "react";
 import { useAppDispatch } from "../../lib/hooks";
 import {
-  toggleTodo,
-  removeTodo,
-  editTodo,
+  toggleTodoAsync,
+  removeTodoAsync,
+  editTodoAsync,
   Todo,
 } from "../../lib/features/todo/todoSlice";
 
@@ -19,7 +19,7 @@ export default function TodoItem({ todo }: TodoItemProps) {
 
   const handleUpdate = () => {
     if (editText.trim()) {
-      dispatch(editTodo({ id: todo.id, text: editText }));
+      dispatch(editTodoAsync({ id: todo.id, text: editText }));
       setIsEditing(false);
     }
   };
@@ -35,9 +35,10 @@ export default function TodoItem({ todo }: TodoItemProps) {
         <input
           type="checkbox"
           checked={todo.completed}
-          onChange={() => dispatch(toggleTodo(todo.id))}
+          onChange={() => dispatch(toggleTodoAsync(todo))}
           className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
         />
+
         {isEditing ? (
           <input
             type="text"
@@ -81,7 +82,7 @@ export default function TodoItem({ todo }: TodoItemProps) {
               Edit
             </button>
             <button
-              onClick={() => dispatch(removeTodo(todo.id))}
+              onClick={() => dispatch(removeTodoAsync(todo.id))}
               className="px-3 py-1 text-sm font-medium text-red-600 hover:bg-red-50 rounded transition-colors"
             >
               Delete
